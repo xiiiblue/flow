@@ -68,7 +68,7 @@ def main():
             source['snapshotSHA256'] = hashlib.sha256(snapshot).hexdigest()
     source.update(commit=args.commit, reviewedOn=datetime.date.today().isoformat(), files=files,
                   edition='2.0', dependencyOrder=['HiveFlow规范','HiveFlow介绍','HiveFlow网站','独立hive-flow仓库'],
-                  normativeChecks=['HFL-003','HFL-006','HFL-007','HFL-009','HFL-016','HFL-017','HFL-019','HFL-020','HFL-021','HFL-022'],
+                  normativeChecks=['HFL-001','HFL-003','HFL-004','HFL-005','HFL-006','HFL-008','HFL-009','HFL-016','HFL-021','HFL-022'],
                   editorialPolicy='从固定提交整理公开介绍；规范仅本地核对。环境简称通用化、私有链接改说明、图示转静态流程；snapshotSHA256记录公开目录整理稿，files保存源文件原始摘要。')
     manifest_path.write_text(json.dumps(source,ensure_ascii=False,indent=2)+'\n')
     print('已整理16份介绍，同源提交：'+args.commit)

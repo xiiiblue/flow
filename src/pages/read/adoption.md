@@ -52,8 +52,8 @@ HFL-010仅保留旧new_adoptions试验契约。当前adopted_issues不要求另�
 
 ## 本章依据
 
-- HFL-020：当前选单、认领和基线
+- HFL-009：当前通用选单、来源基线与逐单执行
 - HFL-021：执行占用与接棒协议
-- HFL-010：旧单槽试验参考
+- 历史归档 HFL-010：旧单槽试验参考（已归档）
 
 [返回目录](/flow/read/overview/)｜[上一篇：原生自动化：先配置范围，再选择新事项](/flow/read/automation/)｜[下一篇：调查与恢复：依据、隐私和未知结果](/flow/read/recovery/)

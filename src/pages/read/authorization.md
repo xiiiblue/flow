@@ -100,6 +100,6 @@ HiveFlow因此把采纳和实施授权分开：采纳回答是否值得做；实
 
 - HFL-003：完整范围与授权核验
 - HFL-005：单项评审写入边界
-- HFL-015：自然表达示例
+- [完整案例与对话示例](/flow/read/owner-commands/)
 
 [返回目录](/flow/read/overview/)｜[上一篇：群里反馈：怎样提问、调查和登记](/flow/read/user-guide/)｜[下一篇：事项状态：评审、进度和正式登记](/flow/read/status/)
