@@ -1,4 +1,16 @@
 ---
 import Shell from '../layouts/Shell.astro';
+import Arrow from '@tabler/icons/outline/arrow-right.svg';
+const base = import.meta.env.BASE_URL;
 ---
-<Shell title="页面未找到 · HiveFlow"><main id="main" class="wrap section"><p class="eyebrow">404</p><h1>这条路径还没有内容。</h1><p>可以从阅读入口重新找到需要的规范。</p><a class="button primary" href={import.meta.env.BASE_URL}>返回首页 →</a></main></Shell>
+<Shell title="页面未找到 · HiveFlow">
+  <main id="main" class="wrap missing">
+    <p class="label">404</p>
+    <h1>找不到这一页</h1>
+    <p>链接可能已经变更。试试搜索手册，或者从目录重新开始。</p>
+    <div class="actions">
+      <a class="button primary" href={base}>返回首页 <Arrow aria-hidden="true"/></a>
+      <a class="button" href={base+'read/overview/'}>阅读手册</a>
+    </div>
+  </main>
+</Shell>

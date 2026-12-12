@@ -55,4 +55,4 @@ Director也可以在MacMini上直接与Codex协同开发，Hermes不调度这台
 
 测试使用隔离数据和合成消息；发布按项目已有入口进行。原始群消息、私人决定、身份和凭据留在获准位置，代码仓库和结果通知只保存适合该受众的信息。
 
-[回到阅读目录](/flow/read/overview/)｜[查看连续运行与停止规则](/flow/read/automation/)
+[查看连续运行与停止规则](/flow/read/automation/)

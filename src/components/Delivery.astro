@@ -1,0 +1,59 @@
+---
+import PullRequest from '@tabler/icons/outline/git-pull-request.svg';
+import Rocket from '@tabler/icons/outline/rocket.svg';
+import Arrow from '@tabler/icons/outline/arrow-right.svg';
+import Hand from '@tabler/icons/outline/hand-click.svg';
+import Clock from '@tabler/icons/outline/clock.svg';
+
+const modes = [
+  { start: 'manual', delivery: 'pr_review', title: 'PR待审', icon: PullRequest,
+    text: '你指定问题单。助手完成修改和检查，提交PR（代码审阅请求）后停止。',
+    result: '问题单保持打开，由你决定是否合并、部署。' },
+  { start: 'manual', delivery: 'full_delivery', title: '完整交付', icon: Rocket,
+    text: '你说明目标、环境和验收标准。开发助手按约定完成修改、测试、审阅、合并、部署和验收。',
+    result: '验收通过后关单，通知提出人在哪里重试。' },
+  { start: 'scheduled', delivery: 'pr_review', title: 'PR待审', icon: PullRequest,
+    text: '负责人批准并启用计划后，系统每轮最多选一张符合条件的问题单。完成修改和检查，提交PR后停止。',
+    result: '无需逐单发起，每份PR仍由你决定是否合并、部署。' },
+  { start: 'scheduled', delivery: 'full_delivery', title: '完整交付', icon: Rocket,
+    text: '负责人批准并启用计划后，系统每轮最多选一单，在约定范围内开发、测试、审阅、合并、部署和验收。',
+    result: '通过验收后关单并通知提出人。条件不满足时停止并说明原因。' },
+];
+---
+<section id="delivery" class="section wrap">
+  <div class="section-head">
+    <div>
+      <p class="label">交付方式</p>
+      <h2>这次要做到哪一步？</h2>
+    </div>
+    <div class="switch" role="group" aria-label="选择任务启动方式" hidden>
+      <button data-mode="manual" aria-pressed="true"><Hand aria-hidden="true"/>手动发起</button>
+      <button data-mode="scheduled" aria-pressed="false"><Clock aria-hidden="true"/>定时启动</button>
+    </div>
+  </div>
+  <div class="modes" aria-live="polite">
+    {modes.map(({ start, delivery, title, icon: Icon, text, result }) => (
+      <article data-start={start} data-delivery={delivery}>
+        <h3><Icon aria-hidden="true"/><span>{start==='manual'?'手动发起':'定时启动'} · </span>{title}</h3>
+        <p>{text}</p>
+        <strong>{result}</strong>
+      </article>
+    ))}
+  </div>
+  <div class="footnote" id="version">
+    <p>这里列出开发阶段的工作，采纳和计划配置另外计算。遇到超出原范围的重要决定，先等负责人审批，批准后再继续。</p>
+    <a class="inline-link" href={import.meta.env.BASE_URL+'read/delivery/'}>查看交付说明 <Arrow aria-hidden="true"/></a>
+  </div>
+</section>
+<script>
+  const modes = document.querySelector<HTMLElement>('.switch')!;
+  const options = modes.querySelectorAll('button');
+  const cards = document.querySelectorAll<HTMLElement>('[data-start]');
+  function chooseMode(mode: string) {
+    options.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    cards.forEach(card => { card.hidden = card.dataset.start !== mode; });
+  }
+  options.forEach(button => button.addEventListener('click', () => chooseMode(button.dataset.mode!)));
+  chooseMode('manual');
+  modes.hidden = false;
+</script>

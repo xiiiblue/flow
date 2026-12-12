@@ -156,3 +156,32 @@ test('public editing preserves example dialogue and omits source metadata from p
   assert(!text(example).includes('本文负责：'));
   assert(!pages.some(p=>readFileSync(p,'utf8').includes('示例开发环境开发环境')));
 });
+
+test('search only indexes public handbook pages and links to the generated sections',()=>{
+  const index=JSON.parse(readFileSync(resolve(root,'search-index.json'),'utf8'));
+  const targets=new Set();
+  for(const {chapter,title,href,body} of index){
+    const [path,hash]=href.split('#');
+    const page=source.pages.find(p=>path==='/flow/read/'+p.slug+'/');
+    assert.equal(page?.title,chapter,href);
+    assert(title.trim() && typeof body==='string');
+    assert(!targets.has(href),href);
+    targets.add(href);
+    const html=readFileSync(resolve(root,'read',page.slug,'index.html'),'utf8');
+    if(hash)assert(attrs(html,'id').includes(hash),href);
+    assert(!body.includes(source.handbookRoot));
+  }
+  for(const {slug} of source.pages){
+    const path='/flow/read/'+slug+'/';
+    assert(targets.has(path),slug);
+    const html=readFileSync(resolve(root,'read',slug,'index.html'),'utf8');
+    for(const [,id] of html.matchAll(/<h2 id="([^"]+)"/g))assert(targets.has(path+'#'+id),id);
+  }
+  const home=readFileSync(resolve(root,'index.html'),'utf8');
+  const variants=attrs(home,'srcset').flatMap(value=>value.split(','));
+  assert.equal(variants.length,2);
+  for(const entry of variants){
+    const [asset]=entry.trim().split(/\s+/);
+    assert(asset.startsWith('/flow/') && existsSync(resolve(root,asset.slice(6))),asset);
+  }
+});

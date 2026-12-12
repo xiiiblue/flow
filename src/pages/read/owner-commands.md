@@ -88,4 +88,4 @@ Director也可以让某项任务先交代码审阅请求，也就是PR：
 
 这里需要的是改变交付终点的一次明确决定，不是重新开发。新需求如“导出后自动发邮件”涉及新的行为和外部发送，应另交Director判断。
 
-[回到阅读目录](/flow/read/overview/)｜[了解两种交付方式](/flow/read/delivery/)
+[了解两种交付方式](/flow/read/delivery/)

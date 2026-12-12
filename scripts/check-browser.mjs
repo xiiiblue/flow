@@ -38,6 +38,72 @@ try{
     assert(!await page.locator('#busuanzi_container_site_pv').isVisible());
     await page.locator('footer').screenshot({path:'.verification/footer-'+width+'.png'});
   }
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({width, height: 880});
+    await page.goto(origin+'/flow/');
+    assert(await page.locator('.assembly img').evaluate(async img => {
+      await img.decode();
+      return img.naturalWidth > 0;
+    }));
+    await page.getByRole('link',{name:'查看工作流程'}).click();
+    const tabs = page.getByRole('tab');
+    assert.equal(await tabs.count(), 5);
+    for (let i = 0; i < 5; i++) {
+      await tabs.nth(i).click();
+      assert.equal(await tabs.nth(i).getAttribute('aria-selected'), 'true');
+      const panel = page.getByRole('tabpanel');
+      assert.equal(await panel.count(), 1);
+      assert.equal(await panel.getAttribute('id'), await tabs.nth(i).getAttribute('aria-controls'));
+    }
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowRight');
+    assert((await page.getByRole('tabpanel').innerText()).includes('Issue #42'));
+    await page.getByRole('button',{name:'下一步'}).click();
+    assert((await page.getByRole('tabpanel').innerText()).includes('Director'));
+    await page.getByRole('button',{name:'上一步'}).click();
+    assert((await page.getByRole('tabpanel').innerText()).includes('Issue #42'));
+    for (const [name, mode] of [['定时启动','scheduled'],['手动发起','manual']]) {
+      await page.getByRole('button',{name}).click();
+      assert.equal(await page.locator('article:visible').count(), 2);
+      assert.equal(await page.locator('article[data-start="'+mode+'"]:visible').count(), 2);
+    }
+    await page.locator('.faqs summary').first().click();
+    assert(await page.locator('.faqs details[open] a').isVisible());
+    if (width === 390) {
+      await page.getByRole('button',{name:'主菜单'}).click();
+      await page.getByRole('navigation',{name:'主导航'}).getByText('交付方式').click();
+      assert(!await page.locator('#navigation').isVisible());
+      assert(page.url().endsWith('#delivery'));
+    }
+    const dialog = page.getByRole('dialog');
+    await page.getByRole('button',{name:'搜索手册'}).click();
+    const input = dialog.getByRole('searchbox');
+    await input.fill('zz-no-such-keyword');
+    await dialog.getByText(/没有匹配/).waitFor();
+    await input.fill('怎样看懂通知');
+    await dialog.locator('.results a').first().waitFor();
+    await page.screenshot({path:'.verification/search-'+width+'.png'});
+    await input.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(url => url.pathname === '/flow/read/receipts/');
+    assert.equal(decodeURIComponent(new URL(page.url()).hash), '#怎样看懂通知');
+    assert(page.url().includes('/flow/read/receipts/'));
+    await page.keyboard.press('Control+k');
+    await dialog.waitFor();
+    await input.press('Escape');
+    assert(!await dialog.isVisible());
+    if (width === 390) {
+      await page.locator('.toc summary').click();
+      await page.locator('.toc a').last().click();
+      assert(!await page.locator('.toc details').evaluate(el=>el.open));
+    }
+    const next = page.locator('.pager [rel=next]');
+    const nextPath = await next.getAttribute('href');
+    await next.click();
+    assert.equal(new URL(page.url()).pathname, nextPath);
+    await page.locator('.pager [rel=prev]').click();
+    assert(page.url().endsWith('/flow/read/receipts/'));
+  }
   // Exercise the production hostname locally; never contact the real counter.
   const counterContext=await browser.newContext({viewport:{width:390,height:844}});
   let counterRequests=0;
@@ -97,6 +163,6 @@ try{
   assert(!await page.locator('header').isVisible());
   assert(await page.locator('article').isVisible());
   assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
-  const report={result:'passed',sourceCommit:source.commit,routes:routes.length,widths,combinations:routes.length*widths.length,checks:['one h1 and no horizontal overflow at every route/viewport','handbook navigation and active chapter','mobile directory collapse and expansion','desktop Director involvement anchor','theme switch and persistence','source disclosure expansion','print reading mode','counter blocked and long-number fixture','no page errors or failed HTTP responses'],errors,failures};
+  const report={result:'passed',sourceCommit:source.commit,routes:routes.length,widths,combinations:routes.length*widths.length,checks:['one h1 and no horizontal overflow at every route/viewport','handbook navigation and active chapter','mobile directory collapse and expansion','desktop Director involvement anchor','theme switch and persistence','interactive workflow and delivery choices','keyboard search and section deep links','mobile navigation, FAQ and adjacent chapters','source disclosure expansion','print reading mode','counter blocked and long-number fixture','no page errors or failed HTTP responses'],errors,failures};
   await writeFile('.verification/browser-result.json',JSON.stringify(report,null,2));console.log(report);
 }finally{await browser.close()}

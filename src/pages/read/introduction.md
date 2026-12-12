@@ -52,5 +52,3 @@ HiveFlow源自蜂巢项目的研发实践。Hermes协调远程Codex，GitHub保�
 ## 与蜂巢和ACDL有什么关系
 
 蜂巢是形成这条流水线的产品项目。ACDL负责需求、设计、实施、评审和版本的工程规则；HiveFlow负责让开发者反馈沿着这套工程过程自动流转，再把交付结果带回开发者。
-
-[下一篇：一条反馈怎样处理](/flow/read/workflow/)｜[回到阅读目录](/flow/read/overview/)

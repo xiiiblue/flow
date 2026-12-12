@@ -1,0 +1,96 @@
+---
+import Message from '@tabler/icons/outline/message-circle.svg';
+import Investigate from '@tabler/icons/outline/zoom-check.svg';
+import Approval from '@tabler/icons/outline/user-check.svg';
+import Code from '@tabler/icons/outline/code.svg';
+import Package from '@tabler/icons/outline/package.svg';
+import Arrow from '@tabler/icons/outline/arrow-right.svg';
+import Previous from '@tabler/icons/outline/chevron-left.svg';
+import Next from '@tabler/icons/outline/chevron-right.svg';
+
+const steps = [
+  {
+    label: '提出反馈', icon: Message,
+    title: '“筛选出37条，为什么只导出20条？”',
+    copy: '开发者在项目群里补充了操作步骤和预期结果。助手先核对用法，如果只需解释操作，就在原会话里答复。',
+  },
+  {
+    label: '调查登记', icon: Investigate,
+    title: '导出错误地沿用了列表的分页设置',
+    copy: '助手复现了问题，确认应该导出全部筛选结果。查重后，助手在GitHub登记问题单，核对编号，再把Issue #42发给提出人。',
+  },
+  {
+    label: '采纳审批', icon: Approval,
+    title: '负责人同意修复，保留筛选条件和原有权限',
+    copy: '项目负责人（Director）确认采纳，批准在开发环境完整交付。需要新的重要决定时再请负责人审批，已授权的步骤无需重复人工确认。',
+  },
+  {
+    label: '开发测试', icon: Code,
+    title: '修复分页问题，也要检查谁能看到哪些数据',
+    copy: '开发助手修改代码，分别检查单页、跨页和空结果，再用不同权限的账号核对导出范围。通过测试和必要的审阅后，才继续合并和发布。',
+  },
+  {
+    label: '交付回执', icon: Package,
+    title: '“开发环境已修复，37条记录都能导出了。”',
+    copy: '助手在约定环境按原步骤验收，更新并关闭问题单，在项目固定的回执群提醒提出人重试。其他环境是否可用，要看各自的发布结果。',
+  },
+];
+---
+<section id="process" class="walkthrough" aria-labelledby="workflow-heading">
+  <div class="walkthrough-bar">
+    <h2 id="workflow-heading">工作流程</h2>
+    <span class="demo-label">教学示例</span>
+    <a class="inline-link" href={import.meta.env.BASE_URL+'read/owner-commands/'}>完整对话 <Arrow aria-hidden="true"/></a>
+  </div>
+  <div class="stages" role="tablist" aria-label="工作流程步骤" hidden>
+    {steps.map(({ label, icon: Icon }, i) => (
+      <button id={'stage-'+i} role="tab" aria-controls={'step-'+i} aria-selected={i===0?'true':'false'} tabindex={i===0?0:-1}>
+        <span class="stage-icon"><Icon aria-hidden="true"/></span><span>{label}</span>
+      </button>
+    ))}
+  </div>
+  <div class="story">
+    <div aria-live="polite" aria-atomic="true">
+      {steps.map(({ title, copy, label }, i) => (
+        <div id={'step-'+i} class="step" role="tabpanel" aria-labelledby={'stage-'+i}>
+          <div class="step-label"><span>0{i+1} / 05</span> {label}</div>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </div>
+      ))}
+    </div>
+    <div class="step-controls" hidden>
+      <button class="icon-button" aria-label="上一步"><Previous aria-hidden="true"/></button>
+      <button class="icon-button" aria-label="下一步"><Next aria-hidden="true"/></button>
+    </div>
+  </div>
+</section>
+<script>
+  const stages = document.querySelector<HTMLElement>('.stages')!;
+  const tabs = [...stages.querySelectorAll('button')];
+  const controls = document.querySelector<HTMLElement>('.step-controls')!;
+  let current = 0;
+  function showStep(i: number) {
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach((tab, index) => {
+      tab.setAttribute('aria-selected', String(index === current));
+      tab.tabIndex = index === current ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = index !== current;
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => showStep(i));
+    tab.addEventListener('keydown', event => {
+      const target = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!Object.hasOwn(target, event.key)) return;
+      event.preventDefault();
+      showStep(target[event.key as keyof typeof target]);
+      tabs[current].focus();
+    });
+  });
+  controls.querySelectorAll('button').forEach((button, i) => {
+    button.addEventListener('click', () => showStep(current + (i === 0 ? -1 : 1)));
+  });
+  showStep(0);
+  stages.hidden = controls.hidden = false;
+</script>

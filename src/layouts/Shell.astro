@@ -1,31 +1,152 @@
 ---
 import '../styles/site.css';
-const {title='HiveFlow · 自动化开发流水线',description='在群里反馈一个问题后，怎样查进度、审代码、知道去哪里重试？用一个导出缺页的例子了解HiveFlow。'}=Astro.props;
-const base=import.meta.env.BASE_URL;
+import Search from '../components/Search.astro';
+import Github from '@tabler/icons/filled/brand-github.svg';
+import External from '@tabler/icons/outline/arrow-up-right.svg';
+import Moon from '@tabler/icons/outline/moon.svg';
+import Sun from '@tabler/icons/outline/sun.svg';
+import Menu from '@tabler/icons/outline/menu-2.svg';
+import Close from '@tabler/icons/outline/x.svg';
+import Magnifier from '@tabler/icons/outline/search.svg';
+import source from '../data/source.json';
+
+const {
+  title = 'HiveFlow · 从一条反馈到一次交付',
+  description = 'HiveFlow是面向开发者反馈循环的自动化开发流水线。了解如何从群里的问题出发，完成调查、开发、检查和交付，把结果告诉提出人。',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const project = 'https://github.com/' + source.publicProject.repository;
+const links = [
+  ['工作流程', '#process'],
+  ['交付方式', '#delivery'],
+  ['使用手册', 'read/overview/'],
+  ['接入指南', 'read/acceptance/'],
+];
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#087e78"/><title>{title}</title><link rel="icon" href={base+'favicon.svg'} type="image/svg+xml"/><script is:inline>try{if(localStorage.getItem('flow-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script></head><body><a class="skip" href="#main">跳到正文</a><header><div class="wrap header-inner"><a class="brand" href={base}><span class="logo" aria-hidden="true">↳</span>HiveFlow<span class="brand-note">源自蜂巢</span></a><nav aria-label="主导航"><a href={base+'#delivery'}>交付方式</a><a href={base+'read/user-guide/'}>使用指南</a><a href={base+'#reading'}>从这里读</a><button id="theme" aria-label="切换明暗主题" aria-pressed="false">◐</button></nav></div></header><slot/><footer class="wrap site-footer">
-  <div class="footer-top">
-    <div><a class="brand" href={base}>HiveFlow</a><p>开发者反馈，自动走到交付。</p></div>
-    <nav class="footer-links" aria-label="页脚导航"><a href="https://www.bluexiii.com/hive/">蜂巢 ↗</a><a href="https://www.bluexiii.com/acdl/">ACDL ↗</a><a href="https://github.com/xiiiblue/hive-flow" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/xiiiblue/flow/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">网站：Apache-2.0</a><a href={base+'read/acceptance/'}>接入流水线</a></nav>
-  </div>
-  <div class="footer-bottom">
-    <p class="fine">自动化开发流水线 · <a href={base+'read/contributing/'}>内容来源与网站维护</a></p>
-    <div class="footer-meta">
-      <span class="site-counter" aria-label="域名访问统计（不蒜子）" title="不蒜子按域名汇总，非 HiveFlow 独立访问量">
-        <span id="busuanzi_container_site_uv">域名访客 <strong id="busuanzi_value_site_uv"></strong></span>
-        <span id="busuanzi_container_site_pv">域名浏览 <strong id="busuanzi_value_site_pv"></strong></span>
-      </span>
-      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备18050487号-1</a>
-    </div>
-  </div>
-</footer>
-<script is:inline>
-  // Local previews must not send visits or local URLs to the public counter.
-  if (location.hostname === 'www.bluexiii.com') {
-    const counter = document.createElement('script');
-    counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-    counter.async = true;
-    counter.referrerPolicy = 'no-referrer-when-downgrade';
-    document.body.appendChild(counter);
-  }
-</script><script>const b=document.querySelector('#theme');const sync=()=>b?.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));sync();b?.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('flow-theme',dark?'dark':'light')}catch{}sync()});</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#ffbf21"/>
+    <title>{title}</title>
+    <link rel="icon" href={base+'bee.png'} type="image/png"/>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('flow-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={base}><img src={base+'bee.png'} width="40" height="40" alt=""/>HiveFlow</a>
+        <nav id="navigation" aria-label="主导航">
+          {links.map(([label, href]) => <a href={base+href}>{label}</a>)}
+        </nav>
+        <div class="tools">
+          <a class="github" href={project} target="_blank" rel="noopener noreferrer" aria-label="GitHub项目">
+            <Github aria-hidden="true"/><span>GitHub</span><External aria-hidden="true"/>
+          </a>
+          <button class="icon-button" id="open-search" aria-label="搜索手册" title="搜索手册 (⌘ / Ctrl + K)" hidden>
+            <Magnifier aria-hidden="true"/>
+          </button>
+          <button class="icon-button" id="theme" aria-label="切换明暗主题" aria-pressed="false" hidden>
+            <Moon aria-hidden="true"/><Sun aria-hidden="true"/>
+          </button>
+          <button class="icon-button" id="open-nav" aria-controls="navigation" aria-expanded="false" aria-label="主菜单" hidden>
+            <Menu aria-hidden="true"/><Close aria-hidden="true"/>
+          </button>
+        </div>
+      </div>
+    </header>
+    <Search/>
+    <slot/>
+    <footer id="why" class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href={base}><img src={base+'bee.png'} width="34" height="34" alt="" loading="lazy"/>HiveFlow</a>
+            <p>源自蜂巢项目的自动化开发流水线</p>
+          </div>
+          <nav class="footer-links" aria-label="页脚导航">
+            <div>
+              <strong>学习</strong>
+              <a href={base+'read/overview/'}>使用手册</a>
+              <a href={base+'read/glossary/'}>常见问题</a>
+              <a href={base+'read/acceptance/'}>接入流水线</a>
+            </div>
+            <div id="source">
+              <strong>开源</strong>
+              <a href={project}>GitHub项目 <External aria-hidden="true"/></a>
+              <a href={source.publicProject.licenseUrl}>项目许可 <External aria-hidden="true"/></a>
+              <a href="https://github.com/xiiiblue/flow">网站源码 <External aria-hidden="true"/></a>
+            </div>
+            <div>
+              <strong>相关项目</strong>
+              <a href="https://www.bluexiii.com/hive/">蜂巢 <External aria-hidden="true"/></a>
+              <a href="https://www.bluexiii.com/acdl/">ACDL <External aria-hidden="true"/></a>
+            </div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <a href="https://github.com/xiiiblue/flow/blob/main/LICENSE">Apache-2.0</a>
+            <a href={base+'tabler-license.txt'}>图标许可</a>
+            <a href={base+'read/contributing/'}>内容来源与网站维护</a>
+          </div>
+          <div class="footer-meta">
+            <span class="site-counter" aria-label="域名访问统计（不蒜子）" title="不蒜子按域名汇总，非HiveFlow独立访问量">
+              <span id="busuanzi_container_site_uv">域名访客 <strong id="busuanzi_value_site_uv"></strong></span>
+              <span id="busuanzi_container_site_pv">域名浏览 <strong id="busuanzi_value_site_pv"></strong></span>
+            </span>
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备18050487号-1</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+      const nav = document.querySelector<HTMLButtonElement>('#open-nav')!;
+      const root = document.documentElement;
+      nav.hidden = theme.hidden = false;
+      theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      theme.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        try { localStorage.setItem('flow-theme', root.dataset.theme); } catch {}
+        theme.setAttribute('aria-pressed', String(dark));
+      });
+      const closeMenu = () => nav.setAttribute('aria-expanded', 'false');
+      nav.addEventListener('click', () => {
+        const open = nav.getAttribute('aria-expanded') !== 'true';
+        nav.setAttribute('aria-expanded', String(open));
+        if (open) document.querySelector<HTMLAnchorElement>('#navigation a')?.focus();
+      });
+      document.addEventListener('click', (event) => {
+        if (!nav.contains(event.target as Node)) closeMenu();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          nav.focus();
+        }
+      });
+      document.addEventListener('focusin', (event) => {
+        if (!(event.target as Element).closest('header')) closeMenu();
+      });
+    </script>
+    <script is:inline>
+      // 本地预览不加载统计，脚本不可用时保留其他页脚内容。
+      if (location.hostname === 'www.bluexiii.com') {
+        const counter = document.createElement('script');
+        counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+        counter.async = true;
+        counter.referrerPolicy = 'no-referrer-when-downgrade';
+        document.body.appendChild(counter);
+      }
+    </script>
+  </body>
+</html>

@@ -97,5 +97,3 @@ GitHub Issue编号与仓库中的`REQ-xxxxxx`、`BUG-xxxxxx`属于不同标识�
 
 - HFL-005：三维状态与正式同步
 - HFL-003：实施与完整交付收尾
-
-[返回目录](/flow/read/overview/)｜[上一篇：采纳与授权：把值得做和可以做分开](/flow/read/authorization/)｜[下一篇：手动研发：选择PR待审或完整交付](/flow/read/delivery/)
