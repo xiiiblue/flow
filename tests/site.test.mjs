@@ -84,7 +84,7 @@ test('homepage explains the developer pipeline before tools and preserves both t
   const hero=text(html.match(/<section class="hero wrap">([\s\S]*?)<\/section>/)[1]);
   for(const value of ['自动化开发流水线','开发者反馈','人工','Director','审批','导出','教学示例'])assert(hero.includes(value),value);
   for(const internal of ['Hermes','MacMini','Webhook','副产物'])assert(!hero.includes(internal),internal);
-  for(const value of ['开发者反馈循环','计划配置另外计算','重要决定','Issue用来记录','PR用来提交代码','管理员接入并授权的工作群','https://www.bluexiii.com/hive/','https://www.bluexiii.com/acdl/'])assert(html.includes(value),value);
+  for(const value of ['开发者反馈循环','计划配置另外计算','重要决定','Issue用来记录','PR用来提交代码','管理员接入并授权的工作群','https://www.bluexiii.com/hive/','https://www.bluexiii.com/acdl/','https://www.bluexiii.com/fde/'])assert(html.includes(value),value);
   assert(!html.includes('Director 串起每一个阶段'));
   assert(!html.includes('canonical'),'No unverified publication canonical');
 });
