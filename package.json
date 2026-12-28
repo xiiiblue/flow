@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@tabler/icons": "3.57.0",
-    "astro": "7.4.0"
+    "astro": "7.5.3"
   },
   "devDependencies": {
     "playwright": "1.58.2"

@@ -47,7 +47,7 @@ TMPDIR=/tmp npm run test:browser
 
 ## 技术与发布
 
-Astro7.4.0静态输出，无服务端、数据库、账户或外部字体。`astro.config.mjs`固定`base: /flow`、输出`dist/`并包含`.nojekyll`。新路径、资源和锚点都需通过子路径验证。
+使用Astro生成静态页面，版本见`package.json`，无服务端、数据库、账户或外部字体。`astro.config.mjs`固定`base: /flow`、输出`dist/`并包含`.nojekyll`。新路径、资源和锚点都需通过子路径验证。
 
 站点为[www.bluexiii.com/flow/](https://www.bluexiii.com/flow/)，公开源码仓库为[xiiiblue/flow](https://github.com/xiiiblue/flow)。既有`.github/workflows/pages.yml`在main推送或手动触发时构建、检查并发布；本次未改变Pages设置、DNS、凭据、可见性或HiveFlow业务启用状态。`deploy/pages-workflow.yml.example`保留为参考，不新增活动发布入口。
 
