@@ -26,7 +26,7 @@ const index = pages.findIndex(page => Astro.url.pathname === path(page.slug));
 const current = pages[index];
 const prev = pages[index - 1];
 const next = pages[index + 1];
-const sections = headings.filter(h => h.depth === 2);
+const sections = headings.filter(h => h.depth === 2 || h.depth === 3);
 ---
 <Shell title={frontmatter.title+' · HiveFlow'} description={frontmatter.title+'，HiveFlow自动化开发流水线使用手册。'}>
   <main id="main" class="reader wrap">
@@ -67,7 +67,7 @@ const sections = headings.filter(h => h.depth === 2);
       <details open>
         <summary><List aria-hidden="true"/>本页目录 <Chevron aria-hidden="true"/></summary>
         <nav aria-label="本页目录">
-          {sections.map(h => <a href={'#'+h.slug}>{h.text}</a>)}
+          {sections.map(h => <a href={'#'+h.slug} class={h.depth === 3 ? 'toc-sub' : undefined}>{h.text}</a>)}
         </nav>
       </details>
     </aside>
@@ -107,5 +107,60 @@ const sections = headings.filter(h => h.depth === 2);
   const chapter = chapters.querySelector<HTMLElement>('[aria-current="page"]')!;
   if (chapters.open && chapter.offsetTop > sidebar.clientHeight - 45) {
     sidebar.scrollTop = chapter.offsetTop - sidebar.clientHeight / 2;
+  }
+
+  async function copyCodeText(text: string) {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {}
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.append(helper);
+    helper.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } finally {
+      helper.remove();
+    }
+    if (!ok) throw new Error('copy failed');
+    return true;
+  }
+
+  for (const pre of [...document.querySelectorAll<HTMLPreElement>('.prose pre')]) {
+    if (pre.parentElement?.classList.contains('code-block')) continue;
+    const wrap = document.createElement('div');
+    wrap.className = 'code-block';
+    pre.parentNode?.insertBefore(wrap, pre);
+    wrap.append(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-code';
+    btn.textContent = '复制';
+    btn.setAttribute('aria-label', '复制代码内容');
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const content = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+      try {
+        await copyCodeText(content.trimEnd());
+        btn.textContent = '已复制';
+        btn.dataset.copied = 'true';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          btn.textContent = '复制';
+          delete btn.dataset.copied;
+        }, 1800);
+      } catch {
+        btn.textContent = '复制失败';
+      }
+    });
+    wrap.append(btn);
   }
 </script>

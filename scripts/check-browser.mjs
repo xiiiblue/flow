@@ -131,8 +131,26 @@ try{
   assert(page.url().endsWith('/flow/read/overview/'));
   await page.getByRole('navigation',{name:'入门阅读'}).getByRole('link',{name:'流程总览',exact:false}).click();
   assert(page.url().endsWith('/flow/read/workflow/'));
-  await page.locator('.toc a[href="#9director需要介入几次"]').click();
-  assert.equal(decodeURIComponent(new URL(page.url()).hash),'#9director需要介入几次');
+  await page.locator('.toc a[href="#director需要介入几次"]').click();
+  assert.equal(decodeURIComponent(new URL(page.url()).hash),'#director需要介入几次');
+  const bqSides = await page.locator('.prose blockquote').first().evaluate(el => {
+    const s = getComputedStyle(el);
+    return { l: s.borderLeftWidth, r: s.borderRightWidth };
+  });
+  assert.equal(bqSides.l, bqSides.r, '引用块两侧边框一致，不使用单侧强调条');
+  const tocSides = await page.locator('.toc nav a').first().evaluate(el => {
+    const s = getComputedStyle(el);
+    return { l: s.borderLeftWidth, r: s.borderRightWidth };
+  });
+  assert.equal(tocSides.l, tocSides.r, '本页目录不使用单侧强调条');
+  await page.goto(origin+'/flow/read/acceptance/');
+  assert(await page.locator('.copy-code').count() >= 1, '接入页代码块应提供复制按钮');
+  await page.locator('.copy-code').first().click();
+  await page.locator('.copy-code[data-copied="true"]').first().waitFor();
+  await page.goto(origin+'/flow/');
+  await page.locator('#copy-flow-cmd').click();
+  await page.locator('#copy-flow-cmd[data-copied="true"]').waitFor();
+  await page.goto(origin+'/flow/read/workflow/');
   await page.getByRole('button',{name:'切换明暗主题'}).click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -159,6 +177,13 @@ try{
   assert(!await sourceDetails.evaluate(el=>el.open),'Source details start collapsed');
   await sourceDetails.locator('summary').click();
   assert(await sourceDetails.getByRole('link',{name:'查看来源记录'}).isVisible());
+  // Verify system dark preference is respected on first visit without localStorage.
+  const darkCtx = await browser.newContext({ locale: 'zh-CN', colorScheme: 'dark', viewport: { width: 1440, height: 1000 } });
+  const darkPage = await darkCtx.newPage();
+  await darkPage.goto(origin + '/flow/', { waitUntil: 'networkidle' });
+  assert.equal(await darkPage.locator('html').getAttribute('data-theme'), 'dark');
+  await darkCtx.close();
+
   await page.emulateMedia({media:'print'});
   assert(!await page.locator('header').isVisible());
   assert(await page.locator('article').isVisible());

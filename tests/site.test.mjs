@@ -84,7 +84,7 @@ test('homepage explains the developer pipeline before tools and preserves both t
   const hero=text(html.match(/<section class="hero wrap">([\s\S]*?)<\/section>/)[1]);
   for(const value of ['自动化开发流水线','开发者反馈','人工','Director','审批','导出','教学示例'])assert(hero.includes(value),value);
   for(const internal of ['Hermes','MacMini','Webhook','副产物'])assert(!hero.includes(internal),internal);
-  for(const value of ['开发者反馈循环','计划配置另外计算','重要决定','Issue用来记录','PR用来提交代码','管理员接入并授权的工作群','https://www.bluexiii.com/hive/','https://www.bluexiii.com/acdl/','https://www.bluexiii.com/fde/'])assert(html.includes(value),value);
+  for(const value of ['开发者反馈循环','计划配置另外计算','重要决定','Issue用来记录','PR用来提交代码','管理员接入并授权的工作群','https://www.bluexiii.com/hive/','https://www.bluexiii.com/acdl/','https://www.bluexiii.com/fde/','https://www.bluexiii.com/launch/'])assert(html.includes(value),value);
   assert(!html.includes('Director 串起每一个阶段'));
   assert(!html.includes('canonical'),'No unverified publication canonical');
 });
@@ -184,4 +184,21 @@ test('search only indexes public handbook pages and links to the generated secti
     const [asset]=entry.trim().split(/\s+/);
     assert(asset.startsWith('/flow/') && existsSync(resolve(root,asset.slice(6))),asset);
   }
+});
+
+test('阅读页标题体例统一，同步批次发版公告、三步离线演练与首页开源入口',()=>{
+  const home=readFileSync(resolve(root,'index.html'),'utf8');
+  assert(home.includes('id="copy-flow-cmd"'));
+  assert(home.includes('在本地跑一遍HiveFlow离线演练'));
+  for(const {slug} of source.pages){
+    const html=readFileSync(resolve(root,'read',slug,'index.html'),'utf8');
+    const h1=text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]||'');
+    assert(!/^\d+\./.test(h1.trim()),slug+' 主标题不应保留数字编号前缀: '+h1);
+  }
+  const receipts=text(readFileSync(resolve(root,'read/receipts/index.html'),'utf8'));
+  assert(receipts.includes('按批次发版公告') && receipts.includes('静音时段'));
+  const acceptance=readFileSync(resolve(root,'read/acceptance/index.html'),'utf8');
+  assert(acceptance.includes('spec_loader.py') && acceptance.includes('run_offline_tests.py'));
+  const glossary=readFileSync(resolve(root,'read/glossary/index.html'),'utf8');
+  assert(glossary.includes('class="toc-sub"'));
 });

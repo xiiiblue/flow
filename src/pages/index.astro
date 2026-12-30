@@ -10,6 +10,7 @@ import Messages from '@tabler/icons/outline/messages.svg';
 import Route from '@tabler/icons/outline/route.svg';
 import Settings from '@tabler/icons/outline/settings.svg';
 import Chevron from '@tabler/icons/outline/chevron-down.svg';
+import Terminal from '@tabler/icons/outline/terminal-2.svg';
 import '../styles/home.css';
 
 const base = import.meta.env.BASE_URL;
@@ -88,5 +89,61 @@ const questions = [
         ))}
       </div>
     </section>
+    <section class="wrap starter-section" aria-labelledby="starter-heading">
+      <div class="starter-strip">
+        <div class="starter-copy">
+          <p class="starter-kicker"><Terminal aria-hidden="true"/>开源规范与离线参考工具 · Apache-2.0</p>
+          <h2 id="starter-heading">在本地跑一遍HiveFlow离线演练</h2>
+          <p>配套公开仓库 <code>hive-flow</code> 仅用Python标准库，无需安装第三方包或填写Token，即可验证规范加载、状态流转与采纳记录提案。</p>
+        </div>
+        <div class="starter-box">
+          <pre><code>git clone https://github.com/xiiiblue/hive-flow.git
+cd hive-flow && python3 -B scripts/check_repository.py</code></pre>
+          <div class="starter-actions">
+            <button type="button" class="copy-starter" id="copy-flow-cmd">复制命令</button>
+            <a class="inline-link" href="https://github.com/xiiiblue/hive-flow" target="_blank" rel="noopener noreferrer">前往 hive-flow 仓库 <Diagonal aria-hidden="true"/></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </Shell>
+<script>
+  const starterBtn = document.getElementById('copy-flow-cmd') as HTMLButtonElement | null;
+  const starterCmd = 'git clone https://github.com/xiiiblue/hive-flow.git\ncd hive-flow && python3 -B scripts/check_repository.py';
+  let starterTimer: number | undefined;
+  starterBtn?.addEventListener('click', async () => {
+    try {
+      let copied = false;
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(starterCmd);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = starterCmd;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.append(helper);
+        helper.select();
+        copied = document.execCommand('copy');
+        helper.remove();
+      }
+      if (!copied) throw new Error('copy failed');
+      starterBtn.textContent = '已复制命令';
+      starterBtn.dataset.copied = 'true';
+      window.clearTimeout(starterTimer);
+      starterTimer = window.setTimeout(() => {
+        starterBtn.textContent = '复制命令';
+        delete starterBtn.dataset.copied;
+      }, 1800);
+    } catch {
+      starterBtn.textContent = '复制失败';
+    }
+  });
+</script>
