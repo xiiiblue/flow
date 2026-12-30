@@ -47,7 +47,7 @@ const links = [
     <a class="skip" href="#main">跳到正文</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href={base}><img src={base+'bee.png'} width="40" height="40" alt=""/>HiveFlow</a>
+        <a class="brand" href={base}><img src={base+'bee.png'} width="32" height="32" alt=""/><span>HiveFlow</span></a>
         <nav id="navigation" aria-label="主导航">
           {links.map(([label, href]) => <a href={base+href}>{label}</a>)}
         </nav>
@@ -72,35 +72,36 @@ const links = [
     <footer id="why" class="site-footer">
       <div class="wrap">
         <div class="footer-top">
-          <div>
-            <a class="brand" href={base}><img src={base+'bee.png'} width="34" height="34" alt="" loading="lazy"/>HiveFlow</a>
-            <p>源自蜂巢项目的自动化开发流水线</p>
+          <div class="footer-brand">
+            <a class="brand" href={base}><img src={base+'bee.png'} width="30" height="30" alt="" loading="lazy"/><span>HiveFlow</span></a>
+            <p>源自蜂巢项目的自动化开发流水线。从开发者反馈出发，串起调查、审批、开发、验证与原群回执。</p>
           </div>
           <nav class="footer-links" aria-label="页脚导航">
             <div>
-              <strong>学习</strong>
+              <strong>快速入口</strong>
               <a href={base+'read/overview/'}>使用手册</a>
               <a href={base+'read/glossary/'}>常见问题</a>
               <a href={base+'read/acceptance/'}>接入流水线</a>
             </div>
-            <div id="source">
-              <strong>开源</strong>
-              <a href={project}>GitHub项目 <External aria-hidden="true"/></a>
-              <a href={source.publicProject.licenseUrl}>项目许可 <External aria-hidden="true"/></a>
-              <a href="https://github.com/xiiiblue/flow">网站源码 <External aria-hidden="true"/></a>
-            </div>
             <div>
-              <strong>相关项目</strong>
-              <a href="https://www.bluexiii.com/hive/">蜂巢 <External aria-hidden="true"/></a>
-              <a href="https://www.bluexiii.com/acdl/">ACDL <External aria-hidden="true"/></a>
-              <a href="https://www.bluexiii.com/fde/">HiveFDE <External aria-hidden="true"/></a>
-              <a href="https://www.bluexiii.com/launch/">HiveLaunch <External aria-hidden="true"/></a>
+              <strong>蜂巢方法论</strong>
+              <a href="https://www.bluexiii.com/hive/">蜂巢平台 <External aria-hidden="true"/></a>
+              <a href="https://www.bluexiii.com/acdl/">ACDL · 协同研发 <External aria-hidden="true"/></a>
+              <a href={base} class="footer-current">HiveFlow · 自动交付</a>
+              <a href="https://www.bluexiii.com/fde/">HiveFDE · 业务落地 <External aria-hidden="true"/></a>
+              <a href="https://www.bluexiii.com/launch/">HiveLaunch · 持续发布 <External aria-hidden="true"/></a>
+            </div>
+            <div id="source">
+              <strong>公开源码</strong>
+              <a href={project} target="_blank" rel="noopener noreferrer">GitHub项目 <External aria-hidden="true"/></a>
+              <a href="https://github.com/xiiiblue/flow" target="_blank" rel="noopener noreferrer">网站源码 <External aria-hidden="true"/></a>
+              <a href={source.publicProject.licenseUrl} target="_blank" rel="noopener noreferrer">项目许可 <External aria-hidden="true"/></a>
             </div>
           </nav>
         </div>
         <div class="footer-bottom">
           <div class="footer-meta">
-            <a href="https://github.com/xiiiblue/flow/blob/main/LICENSE">Apache-2.0</a>
+            <a href="https://github.com/xiiiblue/flow/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a>
             <a href={base+'tabler-license.txt'}>图标许可</a>
             <a href={base+'read/contributing/'}>内容来源与网站维护</a>
           </div>

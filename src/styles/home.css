@@ -1,4 +1,5 @@
 /* 首屏 */
+.hero { overflow-x: clip; }
 .intro {
   display: grid;
   grid-template-columns: 45% 55%;
@@ -229,6 +230,23 @@
 .copy-starter:hover { border-color: var(--gold); color: var(--link); }
 .copy-starter[data-copied="true"] { border-color: #2f7d4a; color: #2f7d4a; }
 [data-theme=dark] .copy-starter[data-copied="true"] { border-color: #63c785; color: #63c785; }
+
+.family-section { padding-bottom: 12px; }
+.family-head { margin-bottom: 22px; }
+.family-head h2 { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 8px; }
+.family-head p { font-size: 15px; color: var(--muted); max-width: 44em; }
+.family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.family-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 20px 22px; border-radius: 12px;
+  background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+  box-shadow: var(--shadow); transition: border-color .15s, transform .15s;
+}
+.family-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.family-card.active { background: var(--tint); border-color: var(--gold); }
+.family-tag { font-size: 12px; font-weight: 700; color: var(--link); letter-spacing: .02em; }
+.family-card h3 { font-size: 16px; font-weight: 700; color: var(--ink); }
+.family-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
 
 @media (max-width: 1100px) {
   .assembly { width: 100%; margin-left: 0; }

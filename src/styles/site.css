@@ -13,7 +13,7 @@
   --focus: #ac6100;
   --shadow: 0 8px 32px rgb(48 40 15 / 4%), 0 2px 5px rgb(48 40 15 / 3%);
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --bar: 76px;
+  --bar: 72px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -61,18 +61,19 @@ h1, h2, h3 { line-height: 1.35; letter-spacing: -.03em; }
 h2 { font-size: clamp(28px, 3vw, 40px); }
 h3 { font-size: 22px; }
 p { color: var(--text); }
-.wrap { width: min(1200px, 88%); margin-inline: auto; }
+.wrap { max-width: 1248px; margin-inline: auto; padding-inline: 24px; }
 .skip { position: fixed; z-index: 50; left: 15px; top: -100px; padding: 12px; background: var(--paper); }
 .skip:focus { top: 10px; }
 .icon-button {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: inline-grid;
   flex: none;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 8px;
+  color: var(--text);
 }
-.icon-button:hover { background: var(--panel); }
+.icon-button:hover { background: var(--panel); color: var(--ink); }
 .actions, .button, .inline-link, .brand, .tools, .github, .header-inner, #navigation {
   display: flex;
   align-items: center;
@@ -121,28 +122,34 @@ p { color: var(--text); }
 /* 顶栏 */
 .site-header {
   position: sticky;
-  z-index: 10;
+  z-index: 60;
   top: 0;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.header-inner { min-height: var(--bar); justify-content: space-between; gap: 25px; }
+.header-inner { height: var(--bar); justify-content: space-between; gap: 20px; }
 .brand {
   width: fit-content;
   gap: 10px;
-  font: 700 26px/1.2 'Avenir Next', -apple-system, Arial, sans-serif;
-  letter-spacing: -.055em;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+  color: var(--ink);
 }
 [data-theme=dark] .brand img { filter: invert(1) hue-rotate(180deg); }
-#navigation { gap: clamp(25px, 3.2vw, 48px); font-size: 15px; font-weight: 500; }
-#navigation a { padding: 8px 0; }
-#navigation a:hover, .github:hover { color: var(--link); }
-.tools { gap: 3px; }
-.github { gap: 7px; font-size: 15px; font-weight: 600; }
-.github .icon:first-child { width: 22px; height: 22px; }
-.github .icon:last-child { width: 16px; height: 16px; }
-.github::after { content: ''; margin: 0 10px; height: 20px; border-right: 1px solid var(--border); }
+#navigation { gap: 6px; font-size: 15px; font-weight: 550; }
+#navigation a { padding: 7px 12px; border-radius: 8px; color: var(--text); }
+#navigation a:hover { background: var(--panel); color: var(--ink); }
+.tools { gap: 6px; }
+.github {
+  gap: 6px; font-size: 14.5px; font-weight: 550; color: var(--text);
+  padding: 6px 11px; border-radius: 8px;
+}
+.github:hover { background: var(--panel); color: var(--ink); }
+.github .icon:first-child { width: 19px; height: 19px; }
+.github .icon:last-child { width: 15px; height: 15px; }
 #theme[aria-pressed=false] .icon-tabler-sun, #theme[aria-pressed=true] .icon-tabler-moon,
 #open-nav, #open-nav[aria-expanded=false] .icon-tabler-x, #open-nav[aria-expanded=true] .icon-tabler-menu-2 { display: none; }
 
@@ -178,21 +185,41 @@ p { color: var(--text); }
 .search-bottom a { color: var(--link); }
 
 /* 页脚和错误页 */
-.site-footer { border-top: 1px solid var(--line); background: var(--panel); }
+.site-footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  padding: 48px 0 32px;
+}
 .footer-top, .footer-bottom, .footer-links, .footer-meta {
   display: flex;
   justify-content: space-between;
   gap: 24px;
 }
-.footer-top { padding-block: 52px; font-size: 14px; }
-.footer-top .brand { font-size: 23px; }
-.footer-top p { margin-top: 14px; }
-.footer-links { width: min(50%, 510px); }
-.footer-links strong { display: block; margin-bottom: 12px; }
-.footer-links a { display: flex; align-items: center; gap: 3px; color: var(--text); padding-block: 3px; }
-.footer-links svg.icon { width: 15px; }
-.footer-bottom { border-top: 1px solid var(--line); padding-block: 22px; color: var(--muted); font-size: 13px; }
-.footer-meta { gap: 8px 18px; flex-wrap: wrap; justify-content: flex-start; }
+.footer-top {
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.footer-top .brand { font-size: 22px; }
+.footer-brand p { margin-top: 12px; max-width: 320px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+.footer-links { gap: 48px; flex-wrap: wrap; }
+.footer-links div { display: flex; flex-direction: column; gap: 8px; }
+.footer-links strong { font-size: 13px; color: var(--ink); font-weight: 700; margin-bottom: 2px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--muted); }
+.footer-links a.footer-current { color: var(--link); font-weight: 600; }
+.footer-links svg.icon { width: 14px; height: 14px; }
+.footer-bottom {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer-meta { gap: 8px 16px; flex-wrap: wrap; justify-content: flex-start; align-items: center; }
 .site-counter:not(:has([style])) { display: none; }
 .site-counter > span { display: none; margin-right: 8px; }
 .missing { padding-block: 14vh; }
@@ -200,54 +227,49 @@ p { color: var(--text); }
 .missing h1 + p { margin: 20px 0 32px; }
 
 @media (max-width: 960px) {
-  .wrap { width: 92%; }
-  .footer-links { width: 55%; }
-  .footer-bottom { flex-direction: column; gap: 10px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
-@media (max-width: 840px) {
+@media (max-width: 900px) {
   :root { --bar: 64px; }
-  .brand { font-size: 23px; gap: 7px; }
-  .brand img { width: 34px; height: 34px; }
-  .header-inner { gap: 0; flex-wrap: wrap; }
-  .tools { gap: 0; }
-  .github { justify-content: center; width: 38px; height: 38px; }
-  .github::after, .github span, .github .icon:last-child { display: none; }
-  #open-nav { display: grid; }
-  #navigation { order: 3; width: 100%; justify-content: space-between; font-size: 14px; gap: 8px; }
+  .wrap { padding-inline: 16px; }
+  .brand { font-size: 20px; gap: 7px; }
+  .brand img { width: 28px; height: 28px; }
+  .header-inner { gap: 8px; }
+  .tools { gap: 2px; }
+  .github { justify-content: center; width: 36px; height: 36px; padding: 0; }
+  .github span, .github .icon:last-child { display: none; }
+  #open-nav { display: inline-grid; }
+  #navigation { order: 3; width: 100%; justify-content: space-between; font-size: 15px; gap: 4px; }
   .header-inner:has(#open-nav:not([hidden])) #navigation {
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: var(--bar);
     left: 0;
+    right: 0;
     display: none;
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
-    padding: 8px 5% 20px;
-    box-shadow: 0 16px 20px #0001;
-    background: var(--bg);
+    gap: 4px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    background: var(--paper);
     border-bottom: 1px solid var(--line);
   }
   .header-inner:has(#open-nav[aria-expanded=true]) #navigation { display: flex; }
-  #navigation a { padding-block: 11px; }
-  .footer-top { flex-direction: column; padding-block: 34px; }
-  .footer-links { width: 100%; }
+  #navigation a { padding: 10px 12px; }
+  .footer-links { gap: 28px 36px; }
 }
 @media (max-width: 600px) {
-  .wrap { width: calc(100% - 40px); }
   .button { padding-inline: 15px; font-size: 15px; gap: 8px; min-height: 48px; }
   .actions { gap: 10px; }
   #search { margin-top: 5dvh; max-height: 85dvh; }
   #search form { gap: 5px; padding: 10px; }
   .search-bottom span { display: none; }
-  .footer-links { gap: 10px; font-size: 13px; }
   .footer-meta { gap: 6px 12px; font-size: 12px; }
 }
 @media (max-width: 370px) {
-  .brand { font-size: 20px; gap: 4px; }
-  .brand img { width: 29px; height: 29px; }
-  .tools { margin-right: -6px; }
+  .brand { font-size: 19px; gap: 6px; }
+  .brand img { width: 26px; height: 26px; }
   .button { padding-inline: 12px; gap: 6px; font-size: 14px; }
-  .footer-links { flex-wrap: wrap; }
 }
 @media print {
   :root, :root[data-theme=dark] {
